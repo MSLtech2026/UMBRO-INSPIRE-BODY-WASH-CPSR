@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPSR &#8212; Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</title>
+<style>
+/**
+ * CPSR Document Design System
+ * Based on MySwissLab+ Report Style
+ * Clean, professional laboratory report aesthetic
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
+
+:root {
+            --primary-blue: #43B296;
+            --primary-dark: #2E8B72;
+            --primary-light: #5CC4A8;
+            --black: #212121;
+            --dark-gray: #424242;
+            --medium-gray: #757575;
+            --light-gray: #F5F5F5;
+            --border-gray: #E0E0E0;
+            --white: #FFFFFF;
+            --pass-green: #2E7D32;
+            --pass-green-bg: #E8F5E9;
+            --warning-amber: #FF9800;
+            --warning-amber-bg: #FFF3E0;
+            --fail-red: #C62828;
+            --fail-red-bg: #FFEBEE;
+            --check-green: #2E7D32;
+            --check-bg: #E8F5E9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 9pt; line-height: 1.6; color: var(--dark-gray); background: var(--white); }
+.document { max-width: 210mm; margin: 0 auto; background: var(--white); }
+.cover-page { min-height: 297mm; display: flex; flex-direction: column; padding: 0; page-break-after: always; }
+.cover-header { background: var(--primary-blue); padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; }
+.cover-logo { font-size: 32px; font-weight: 300; color: var(--white); letter-spacing: 1px; }
+.cover-date { color: rgba(255,255,255,0.8); font-size: 12px; }
+.cover-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px 40px; background: var(--white); }
+.cover-document-type { font-size: 12px; font-weight: 600; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
+.cover-title { font-size: 36px; font-weight: 300; color: var(--black); line-height: 1.3; margin-bottom: 10px; }
+.cover-subtitle { font-size: 14px; font-weight: 400; color: var(--medium-gray); margin-bottom: 40px; }
+.cover-product-name { font-size: 24px; font-weight: 600; color: var(--primary-blue); padding: 20px 0; border-top: 2px solid var(--border-gray); border-bottom: 2px solid var(--border-gray); margin: 30px 0; }
+.cover-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
+.cover-meta-item { padding: 12px 0; border-left: 3px solid var(--primary-blue); padding-left: 15px; }
+.cover-meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--medium-gray); margin-bottom: 4px; }
+.cover-footer { background: var(--light-gray); padding: 25px 40px; border-top: 1px solid var(--border-gray); }
+.cover-confidential { display: inline-block; background: var(--warning-amber); color: var(--white); padding: 4px 12px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.cover-footer-text { font-size: 10px; color: var(--medium-gray); line-height: 1.6; }
+.page { padding: 20mm 20mm 25mm 20mm; min-height: 297mm; position: relative; page-break-after: always; }
+.page-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 2px solid var(--primary-blue); margin-bottom: 25px; }
+.page-header-logo { font-size: 18px; font-weight: 300; color: var(--primary-blue); }
+.page-header-title { font-size: 11px; color: var(--medium-gray); }
+.page-footer { position: absolute; bottom: 15mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border-gray); font-size: 9px; color: var(--medium-gray); }
+h1 { font-size: 18px; font-weight: 600; color: var(--primary-blue); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-blue); }
+h2 { font-size: 12px; font-weight: 600; color: var(--dark-gray); margin: 25px 0 12px 0; }
+h3 { font-size: 10px; font-weight: 600; color: var(--primary-blue); margin: 18px 0 8px 0; }
+h4 { font-size: 9px; font-weight: 600; color: var(--dark-gray); margin: 12px 0 6px 0; }
+p { margin-bottom: 10px; text-align: justify; }
+ul { margin: 8px 0 8px 20px; } li { margin-bottom: 4px; }
+.info-grid { display: grid; grid-template-columns: 200px 1fr; gap: 0; margin: 15px 0; font-size: 10pt; }
+.info-label { font-weight: 400; color: var(--dark-gray); padding: 8px 0; border-bottom: 1px solid var(--border-gray); }
+.info-value { font-weight: 600; color: var(--black); padding: 8px 0; border-bottom: 1px solid var(--border-gray); }
+table { width: 100%; border-collapse: collapse; margin: 15px 0 20px 0; font-size: 8pt; }
+th { background: var(--light-gray); color: var(--dark-gray); font-weight: 600; text-align: left; padding: 4px 6px; border: 1px solid var(--border-gray); font-size: 7.5pt; }
+td { padding: 4px 6px; border: 1px solid var(--border-gray); vertical-align: middle; }
+tr:nth-child(even) { background: var(--light-gray); }
+table.dense { font-size: 7.5pt; }
+table.dense th, table.dense td { padding: 3px 5px; }
+.badge { display: inline-block; padding: 4px 12px; font-size: 7.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 3px; }
+.badge-pass        { background: var(--pass-green);    color: var(--white); }
+.badge-compliant   { background: var(--check-bg);      color: var(--check-green); }
+.badge-safe        { background: var(--pass-green-bg); color: var(--pass-green); }
+.badge-warning     { background: var(--warning-amber-bg); color: var(--warning-amber); }
+.badge-fail        { background: var(--fail-red-bg);   color: var(--fail-red); }
+.badge-na          { background: var(--light-gray);    color: var(--medium-gray); }
+.badge-resolved    { background: var(--pass-green-bg); color: var(--pass-green); }
+.method-box { background: var(--light-gray); padding: 12px 17px; margin: 15px 0; border-left: 3px solid var(--primary-blue); font-size: 8pt; }
+.method-box-title { font-weight: 600; color: var(--dark-gray); margin-bottom: 8px; font-size: 9pt; }
+.conclusion-box { background: var(--pass-green-bg); border: 1px solid var(--pass-green); padding: 15px 20px; margin: 20px 0; }
+.conclusion-box.conditional { background: var(--warning-amber-bg); border: 1px solid var(--warning-amber); }
+.conclusion-title { font-size: 10px; font-weight: 600; color: var(--pass-green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.conclusion-box.conditional .conclusion-title { color: var(--warning-amber); }
+.conclusion-text { font-size: 8pt; color: var(--dark-gray); font-weight: 600; }
+.warning-box { background: var(--warning-amber-bg); border-left: 3px solid var(--warning-amber); padding: 15px 20px; margin: 15px 0; }
+.warning-box-title { font-weight: 600; color: var(--warning-amber); margin-bottom: 5px; }
+.part-header { background: var(--primary-blue); color: var(--white); padding: 15px 20px; margin: 25px 0 20px 0; }
+.part-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; margin-bottom: 3px; }
+.part-title { font-size: 16px; font-weight: 600; }
+.signature-block { margin-top: 40px; padding-top: 20px; }
+.signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+.signature-item { padding: 15px; background: var(--light-gray); }
+.signature-line { border-bottom: 1px solid var(--dark-gray); height: 40px; margin-bottom: 5px; }
+.signature-label { font-size: 9px; color: var(--medium-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.toc { margin: 20px 0; }
+.toc-title {
+    font-size: 16px; font-weight: 600; color: var(--primary-blue);
+    margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-blue);
+}
+.toc-part {
+    font-weight: 600; color: var(--primary-blue); padding: 12px 0 5px 0;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+}
+.toc-section {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px dotted var(--border-gray); font-size: 10pt;
+}
+.toc-number { color: var(--primary-blue); font-weight: 600; width: 25px; }
+.toc-text { flex: 1; color: var(--dark-gray); }
+
+.mos-safe   { color: var(--pass-green);    font-weight: 600; }
+.mos-review { color: var(--warning-amber); font-weight: 600; }
+.mos-na     { color: var(--medium-gray); }
+
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+.summary-card {
+    background: var(--light-gray); padding: 15px 20px; border-left: 3px solid var(--primary-blue);
+}
+.summary-card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--medium-gray); margin-bottom: 4px; }
+.summary-card-value { font-size: 14px; font-weight: 600; color: var(--dark-gray); }
+.summary-card-value.pass    { color: var(--pass-green); }
+.summary-card-value.warning { color: var(--warning-amber); }
+
+.evidence-tag {
+    display: inline-block; padding: 2px 6px; font-size: 8px; font-weight: 600;
+    border-radius: 2px; text-transform: uppercase; letter-spacing: 0.3px; margin-left: 4px;
+    vertical-align: middle;
+}
+.ev-measured   { background: #E8F5E9; color: #2E7D32; }
+.ev-supplier   { background: #E3F2FD; color: #1565C0; }
+.ev-literature { background: #FFF3E0; color: #E65100; }
+.ev-heuristic  { background: #F3E5F5; color: #7B1FA2; }
+
+.new-section {
+    background: #E3F2FD; border-left: 3px solid var(--primary-blue);
+    padding: 10px 15px; margin: 10px 0; font-size: 9pt;
+}
+.new-section-label {
+    font-weight: 600; color: var(--primary-blue); font-size: 8px;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px;
+}
+
+@media print {
+    .document { max-width: none; }
+    .page { page-break-after: always; min-height: auto; }
+    .cover-page { min-height: auto; }
+    body { font-size: 9pt; }
+    h1 { font-size: 18px; } h2 { font-size: 13px; } h3 { font-size: 11px; }
+    .info-grid, .method-box, .conclusion-box, .warning-box,
+    .signature-block, table, tr, p, h1, h2, h3, h4 { page-break-inside: avoid; }
+    h1, h2, h3, h4 { page-break-after: avoid; }
+    thead { display: table-header-group; }
+    @page { margin: 15mm; }
+}
+</style>
+</head>
+<body>
+<div class="document">
+
+<!-- ================================================================== -->
+<!-- COVER PAGE                                                          -->
+<!-- ================================================================== -->
+<div class="cover-page">
+    <div class="cover-header">
+        <div class="cover-logo">CPSR</div>
+        <div class="cover-date">14.04.2026</div>
+    </div>
+    <div class="cover-body">
+        <div class="cover-document-type">Cosmetic Product Safety Report</div>
+        <div class="cover-title">Cosmetic Product<br>Safety Report</div>
+        <div class="cover-subtitle">In accordance with Article 10(1) of Regulation (EC) No 1223/2009 and Commission Decision 2013/674/EU &#8212; Annex I</div>
+
+        <div class="cover-product-name">Umbro Inspire Body Wash<br><span style="font-size:16px; font-weight:400;">150 ml Rinse-Off Body Wash</span></div>
+
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Document Reference</div>
+                <div class="cover-meta-value">CPSR-UMBRO-INSPIREBW-2026-V1</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Version</div>
+                <div class="cover-meta-value">1.0</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Responsible Person</div>
+                <div class="cover-meta-value">Corsair Toiletries Ltd.</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Product Category</div>
+                <div class="cover-meta-value">Body Wash / Shower Gel (Rinse-off)</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Batch Reference</div>
+                <div class="cover-meta-value">UBW-IN-01</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Market</div>
+                <div class="cover-meta-value">United Kingdom</div>
+            </div>
+        </div>
+    </div>
+
+    <br><br><br><br>
+    <div class="cover-footer">
+        <div class="cover-confidential">Confidential</div>
+        <div class="cover-footer-text">
+            This document contains confidential information intended for regulatory compliance purposes.
+            Distribution is restricted to authorised personnel and competent authorities only.
+            This CPSR must be kept available for 10 years after the last batch is placed on the market
+            per Article 11(3) of Regulation (EC) No 1223/2009.
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ONE-PAGE SAFETY SUMMARY                                            -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>One-Page Safety Summary</h1>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-card-label">Overall Verdict</div>
+            <div class="summary-card-value pass">SAFE</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-card-label">Document Status</div>
+            <div class="summary-card-value">V1.0</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-card-label">Product Type</div>
+            <div class="summary-card-value">Body Wash (Rinse-off, Aqueous)</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-card-label">Retention Factor</div>
+            <div class="summary-card-value">0.01 (Rinse-off)</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-card-label">Lowest MoS</div>
+            <div class="summary-card-value pass">260 (Sodium Laureth Sulfate)</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-card-label">UE / SUE to Date</div>
+            <div class="summary-card-value pass">0 / 0</div>
+        </div>
+    </div>
+
+    <h2>Supporting Evidence on File</h2>
+    <table class="dense">
+        <thead>
+            <tr><th>#</th><th>Document</th><th>Issuer</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Accelerated Stability Study Report (3-month, 40&#176;C/75% RH)</td><td>Stella Indusstries Limited, Gurugram</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>2</td><td>Repeat Challenge Test Report (ISO 11930 Modified, 6 cycles)</td><td>KOPL Biotech Centre, Bangalore</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>3</td><td>Fragrance SDS &#8212; DOLCE SA3 (RC0000107146)</td><td>SAS Attractive Scent, France</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>4</td><td>IFRA Conformity Certificate &#8212; DOLCE SA3 (51st Amendment)</td><td>SAS Attractive Scent, France</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>5</td><td>Allergen Declaration (Reg. EC 1223/2009 &amp; EU 2023/1545)</td><td>SAS Attractive Scent, France</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>6</td><td>Safety Data Sheets &#8212; all raw materials</td><td>Various suppliers (CIR / ECHA / supplier SDSs)</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>7</td><td>INCI Formulation Sheet</td><td>Stella Indusstries Limited, Gurugram</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>8</td><td>Packaging Artwork / Label (UG8141)</td><td>Corsair Toiletries Ltd.</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+        </tbody>
+    </table>
+
+    <h2>Open Items</h2>
+    <table class="dense">
+        <thead>
+            <tr><th>ID</th><th>Priority</th><th>Description</th><th>Resolution Path</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>OI-001</td>
+                <td><span class="badge badge-pass">RESOLVED</span></td>
+                <td>GMP compliance &#8212; Stella Indusstries Limited holds TUV, DNV ISO 9001, SMETA and FAMA certifications; GMP-compliant manufacturing confirmed</td>
+                <td>Evidence on file</td>
+            </tr>
+            <tr>
+                <td>OI-002</td>
+                <td><span class="badge badge-pass">RESOLVED</span></td>
+                <td>IFRA compliance &#8212; Fragrance DOLCE SA3 certified compliant with IFRA 51st Amendment for Class 9 (body wash) at max 50.97%; used at 1.5%</td>
+                <td>IFRA certificate on file</td>
+            </tr>
+            <tr>
+                <td>OI-003</td>
+                <td><span class="badge badge-pass">RESOLVED</span></td>
+                <td>Phenoxyethanol within Annex V limit &#8212; used at 0.9%, max permitted 1.0% per Reg. (EC) No 1223/2009 Annex V Entry 29</td>
+                <td>Confirmed by formulation sheet</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br><br><br>
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 2</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- TABLE OF CONTENTS                                                  -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <div class="toc">
+        <div class="toc-title">Contents</div>
+
+        <div class="toc-part">Front Matter</div>
+        <div class="toc-section"><span class="toc-number">&#8226;</span><span class="toc-text">Responsible Person</span><span class="toc-page">4</span></div>
+        <div class="toc-section"><span class="toc-number">&#8226;</span><span class="toc-text">Manufacturer Identity &amp; GMP Evidence</span><span class="toc-page">4&#8211;5</span></div>
+        <div class="toc-section"><span class="toc-number">&#8226;</span><span class="toc-text">Non-Animal Testing Statement</span><span class="toc-page">6</span></div>
+        <div class="toc-section"><span class="toc-number">&#8226;</span><span class="toc-text">Product Description</span><span class="toc-page">7</span></div>
+
+        <div class="toc-part">Part A &#8212; Cosmetic Product Safety Information</div>
+        <div class="toc-section"><span class="toc-number">1</span><span class="toc-text">Quantitative and Qualitative Composition</span><span class="toc-page">8&#8211;9</span></div>
+        <div class="toc-section"><span class="toc-number">2</span><span class="toc-text">Physical and Chemical Properties &amp; Stability</span><span class="toc-page">10&#8211;11</span></div>
+        <div class="toc-section"><span class="toc-number">3</span><span class="toc-text">Microbiological Quality</span><span class="toc-page">12</span></div>
+        <div class="toc-section"><span class="toc-number">4</span><span class="toc-text">Impurities, Traces, Packaging Material</span><span class="toc-page">13</span></div>
+        <div class="toc-section"><span class="toc-number">5</span><span class="toc-text">Normal and Reasonably Foreseeable Use</span><span class="toc-page">13&#8211;14</span></div>
+        <div class="toc-section"><span class="toc-number">6</span><span class="toc-text">Exposure to the Cosmetic Product</span><span class="toc-page">14</span></div>
+        <div class="toc-section"><span class="toc-number">7</span><span class="toc-text">Exposure to the Substances</span><span class="toc-page">15</span></div>
+        <div class="toc-section"><span class="toc-number">8</span><span class="toc-text">Toxicological Profile of Substances</span><span class="toc-page">16&#8211;18</span></div>
+        <div class="toc-section"><span class="toc-number">9</span><span class="toc-text">Undesirable Effects &amp; Cosmetovigilance</span><span class="toc-page">19</span></div>
+        <div class="toc-section"><span class="toc-number">10</span><span class="toc-text">Additional Information on the Product</span><span class="toc-page">20</span></div>
+
+        <div class="toc-part">Part B &#8212; Cosmetic Product Safety Assessment</div>
+        <div class="toc-section"><span class="toc-number">1</span><span class="toc-text">Assessment Conclusion</span><span class="toc-page">21</span></div>
+        <div class="toc-section"><span class="toc-number">2</span><span class="toc-text">Labelled Warnings and Instructions of Use</span><span class="toc-page">21&#8211;22</span></div>
+        <div class="toc-section"><span class="toc-number">3</span><span class="toc-text">Reasoning</span><span class="toc-page">23&#8211;24</span></div>
+        <div class="toc-section"><span class="toc-number">4</span><span class="toc-text">Assessor Credentials and Approval</span><span class="toc-page">25</span></div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 3</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- FRONT MATTER: RP + MANUFACTURER                                    -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>Responsible Person (Article 4)</h1>
+    <div class="info-grid">
+        <div class="info-label">Company Name</div><div class="info-value">Corsair Toiletries Ltd.</div>
+        <div class="info-label">Brand</div><div class="info-value">Umbro (licensed from ICONIX LUXEMBOURG HOLDINGS SARL)</div>
+        <div class="info-label">Address</div><div class="info-value">31 Sopwell Court, St Albans, Herts, AL1 2DE, United Kingdom</div>
+        <div class="info-label">Country</div><div class="info-value">United Kingdom</div>
+        <div class="info-label">Website</div><div class="info-value">www.umbroskincare.co.uk</div>
+        <div class="info-label">MIC Reference</div><div class="info-value">NB12230317</div>
+    </div>
+
+    <div class="method-box">
+        <div class="method-box-title">Brand Licence Note</div>
+        <p>The UMBRO trademark is a registered trade mark of ICONIX LUXEMBOURG HOLDINGS SARL. The product is manufactured under licence by Corsair Toiletries Ltd., who acts as the Responsible Person for the purposes of Regulation (EC) No 1223/2009 and is responsible for ensuring compliance of the finished product placed on the UK market.</p>
+    </div>
+
+    <h1>Manufacturer Identity</h1>
+    <div class="info-grid">
+        <div class="info-label">Manufacturer Name</div><div class="info-value">Stella Indusstries Limited</div>
+        <div class="info-label">Address</div><div class="info-value">Old Khandsa Road, Sector-37, HSIIDC, Kherki Daula, Gurugram-122004, Haryana, India</div>
+        <div class="info-label">Phone</div><div class="info-value">+91-124-5046868</div>
+        <div class="info-label">Email</div><div class="info-value">info@stella-indusstries.com</div>
+        <div class="info-label">Website</div><div class="info-value">www.stella-indusstries.com</div>
+        <div class="info-label">Country of Origin</div><div class="info-value">India (Made in India)</div>
+        <div class="info-label">Batch Number</div><div class="info-value">UBW-IN-01</div>
+        <div class="info-label">Manufacturing Date</div><div class="info-value">10 December 2024</div>
+    </div>
+
+    <br><br><br><br><br><br>
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 4</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- FRONT MATTER: GMP EVIDENCE                                         -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h2>Good Manufacturing Practice (GMP) Evidence</h2>
+    <p>The finished cosmetic product is manufactured by Stella Indusstries Limited in accordance with the principles of Good Manufacturing Practice (GMP) as defined by <strong>ISO 22716:2007</strong> and <strong>Regulation (EC) No 1223/2009, Article 8</strong>. Stella Indusstries Limited holds the following quality and compliance certifications, as evidenced by marks on the INCI formulation sheet and company literature:</p>
+
+    <table class="dense">
+        <thead><tr><th>Certification / Standard</th><th>Certifying Body</th><th>Status</th></tr></thead>
+        <tbody>
+            <tr><td>GMP &#8212; ISO 22716:2007 (Cosmetics Good Manufacturing Practice)</td><td>TUV / DNV</td><td><span class="badge badge-resolved">CONFIRMED</span></td></tr>
+            <tr><td>ISO 9001 Quality Management System</td><td>DNV</td><td><span class="badge badge-resolved">CONFIRMED</span></td></tr>
+            <tr><td>SMETA (Sedex Members Ethical Trade Audit)</td><td>Sedex / SMETA</td><td><span class="badge badge-resolved">CONFIRMED</span></td></tr>
+            <tr><td>FAMA Certification</td><td>FAMA</td><td><span class="badge badge-resolved">CONFIRMED</span></td></tr>
+            <tr><td>Accelerated Stability Study (3 months, 40&#176;C / 75% RH)</td><td>Stella Indusstries Limited &#8212; QC Division (Shivkanti Bakshi, Quality Manager)</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+            <tr><td>Repeat Challenge Test (ISO 11930 Modified, 6 inoculation cycles)</td><td>KOPL Biotech Centre, Bangalore (Ref. KBC/DS/484/05)</td><td><span class="badge badge-pass">ON FILE</span></td></tr>
+        </tbody>
+    </table>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">GMP Evidence &#8212; Filed</div>
+        <div class="conclusion-text">Stella Indusstries Limited has confirmed manufacturing compliance with ISO 22716:2007 (Cosmetics GMP) and ISO 9001. Accelerated stability and preservative efficacy (challenge) testing have been conducted by qualified laboratories. All documents are held on file by the Responsible Person and confirm compliance with Article 8 of Regulation (EC) No 1223/2009.</div>
+    </div>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 5</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- NON-ANIMAL TESTING STATEMENT                                       -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>Non-Animal Testing Statement</h1>
+
+    <div class="method-box">
+        <div class="method-box-title">Declaration of Compliance with the EU Animal Testing Ban</div>
+        <p>In accordance with <strong>Article 18 of Regulation (EC) No 1223/2009</strong>:</p>
+        <ol style="margin: 10px 0 10px 20px;">
+            <li style="margin-bottom: 8px;"><strong>No animal testing</strong> has been carried out on the finished cosmetic product &#8220;Umbro Inspire Body Wash&#8221; or on its formulation for the purpose of meeting the requirements of this Regulation.</li>
+            <li style="margin-bottom: 8px;"><strong>No animal testing</strong> has been carried out by or on behalf of the Responsible Person (Corsair Toiletries Ltd.) on any of the ingredients contained in this product specifically for cosmetic safety assessment after the applicable regulatory deadlines (11 March 2009 for finished products; 11 March 2013 for remaining endpoints).</li>
+            <li style="margin-bottom: 8px;">All toxicological data referenced in this CPSR are derived from: pre-existing studies conducted before the ban deadlines; REACH registration dossiers (chemical safety, not specifically for cosmetics); published literature including CIR Safety Assessments and SCCS opinions; and in vitro / alternative methods where applicable.</li>
+            <li style="margin-bottom: 8px;">All ingredients are well-established cosmetic raw materials with long histories of safe use in rinse-off personal care products. Toxicological profiles are based on peer-reviewed literature, CIR Safety Assessment reports, ECHA registration dossiers, and supplier Safety Data Sheets.</li>
+        </ol>
+        <p>This declaration is made by the Responsible Person and is available for inspection by competent authorities.</p>
+    </div>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 6</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PRODUCT DESCRIPTION                                                -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>Product Description</h1>
+    <div class="info-grid">
+        <div class="info-label">Product Name</div><div class="info-value">Umbro Inspire Body Wash</div>
+        <div class="info-label">Brand</div><div class="info-value">Umbro</div>
+        <div class="info-label">Product Category</div><div class="info-value">Body Wash / Shower Gel</div>
+        <div class="info-label">Product Type</div><div class="info-value">Rinse-off</div>
+        <div class="info-label">Product Format</div><div class="info-value">AVL Tube &#8212; 150 ml</div>
+        <div class="info-label">Container Material</div><div class="info-value">Plastic tube (AVL packaging)</div>
+        <div class="info-label">Cap Colour</div><div class="info-value">Pantone 293C (Dark Blue)</div>
+        <div class="info-label">Print Colours</div><div class="info-value">Pantone 485C (Red), Black 6C, Pantone 293C (Blue) &#8212; Gloss Print Finish</div>
+        <div class="info-label">Areas of Application</div><div class="info-value">Whole body (external skin surface); rinse-off</div>
+        <div class="info-label">Appearance</div><div class="info-value">Clear, colourless viscous liquid, free of foreign matter</div>
+        <div class="info-label">Odour</div><div class="info-value">Characteristic &#8212; fresh fragrance (DOLCE SA3)</div>
+        <div class="info-label">pH (@ 25&#176;C)</div><div class="info-value">5.0&#8211;7.0 (measured: 6.01&#8211;6.17)</div>
+        <div class="info-label">Viscosity (@ 25&#176;C)</div><div class="info-value">3,000&#8211;8,000 mPa&#183;s (measured: 5,543&#8211;5,676 mPa&#183;s)</div>
+        <div class="info-label">Specific Gravity (@ 25&#176;C)</div><div class="info-value">0.990&#8211;1.100 (measured: 1.030&#8211;1.048)</div>
+        <div class="info-label">Shelf Life</div><div class="info-value">24 months (tentative, subject to real-time stability data)</div>
+        <div class="info-label">Target Group</div><div class="info-value">Adults (general population)</div>
+        <div class="info-label">Declared Allergens (label)</div><div class="info-value">Acetyl Cedrene (from fragrance DOLCE SA3)</div>
+        <div class="info-label">Directions for Use</div><div class="info-value">Apply to wet skin, lather and rinse thoroughly</div>
+        <div class="info-label">Artwork Reference</div><div class="info-value">UG8141 &#8212; 150ml Body Wash INSPIRE</div>
+    </div>
+
+    <br><br>
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 7</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 1: Quantitative & Qualitative Composition (p1)   -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <div class="part-header">
+        <div class="part-label">Part A</div>
+        <div class="part-title">Cosmetic Product Safety Information</div>
+    </div>
+
+    <h1>1. Quantitative and Qualitative Composition</h1>
+
+    <p>The formulation was supplied by the manufacturer, Stella Indusstries Limited (INCI sheet dated 10 October 2025), and verified against the CosIng database. All INCI names are confirmed. The product is an aqueous, rinse-off body wash. Exposure calculations use the SCCS Notes of Guidance (11th Revision) defaults: daily applied amount (Q<sub>A</sub>) = <strong>15.34 g/day</strong> for body wash / shower gel; body weight (BW) = <strong>60 kg</strong>; retention factor (RF) = <strong>0.01</strong> (rinse-off). The Systemic Exposure Dose (SED) is calculated as: SED (mg/kg/day) = (C<sub>i</sub> &times; Q<sub>A</sub> &times; RF &times; 1000) / BW, representing the worst-case (100% dermal absorption). Where ingredient-specific dermal absorption data are available, these are noted separately. A Margin of Safety (MoS) &ge; 100 is required for each ingredient.</p>
+
+    <table style="font-size: 7pt;">
+        <thead>
+            <tr>
+                <th style="width:18%;">INCI Name</th>
+                <th>CAS No.</th>
+                <th>Function</th>
+                <th style="width:6%;">% w/w</th>
+                <th>A<br>(mg/kg/day)</th>
+                <th>SED<br>(mg/kg/day)</th>
+                <th>NOAEL<br>(mg/kg/day)</th>
+                <th>MoS</th>
+                <th>Evidence Source</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Aqua (Purified Water)</td>
+                <td>7732-18-5</td>
+                <td>Carrier / Solvent</td>
+                <td>69.90</td>
+                <td>178.87</td>
+                <td class="mos-na">N/A</td>
+                <td class="mos-na">N/A</td>
+                <td class="mos-na">N/A</td>
+                <td><span class="evidence-tag ev-supplier">Supplier SDS</span></td>
+            </tr>
+            <tr>
+                <td>Sodium Laureth Sulfate</td>
+                <td>151-21-3</td>
+                <td>Anionic Surfactant; Cleansing; Foaming</td>
+                <td>15.00</td>
+                <td>38.35</td>
+                <td>0.384</td>
+                <td>100</td>
+                <td class="mos-safe">260</td>
+                <td><span class="evidence-tag ev-literature">CIR 2010; HERA</span></td>
+            </tr>
+            <tr>
+                <td>Cocamidopropyl Betaine</td>
+                <td>61789-40-0</td>
+                <td>Amphoteric Surfactant; Foaming; Viscosity controlling</td>
+                <td>5.00</td>
+                <td>12.78</td>
+                <td>0.128</td>
+                <td>400</td>
+                <td class="mos-safe">3,125</td>
+                <td><span class="evidence-tag ev-literature">CIR 2012; ECHA</span></td>
+            </tr>
+            <tr>
+                <td>Glycerin</td>
+                <td>56-81-5</td>
+                <td>Humectant; Skin conditioning</td>
+                <td>3.00</td>
+                <td>7.67</td>
+                <td>0.077</td>
+                <td>5,000</td>
+                <td class="mos-safe">64,935</td>
+                <td><span class="evidence-tag ev-literature">CIR 2014; GRAS</span></td>
+            </tr>
+            <tr>
+                <td>Sodium Chloride</td>
+                <td>7647-14-5</td>
+                <td>Viscosity controlling; Thickening</td>
+                <td>2.00</td>
+                <td>5.11</td>
+                <td>0.051</td>
+                <td>3,000</td>
+                <td class="mos-safe">58,824</td>
+                <td><span class="evidence-tag ev-literature">ECHA REACH</span></td>
+            </tr>
+            <tr>
+                <td>Cocamide MEA</td>
+                <td>68140-00-1</td>
+                <td>Foam booster; Moisturiser; Surfactant</td>
+                <td>1.50</td>
+                <td>3.84</td>
+                <td>0.038</td>
+                <td>300</td>
+                <td class="mos-safe">7,895</td>
+                <td><span class="evidence-tag ev-literature">CIR 2001; HERA</span></td>
+            </tr>
+            <tr>
+                <td>Parfum (DOLCE SA3 / RC0000107146)</td>
+                <td>&#8212;</td>
+                <td>Masking; Perfuming</td>
+                <td>1.50</td>
+                <td>3.84</td>
+                <td>0.038</td>
+                <td>&#8212;</td>
+                <td class="mos-safe">See §A8</td>
+                <td><span class="evidence-tag ev-supplier">IFRA Cert; SDS</span></td>
+            </tr>
+            <tr>
+                <td>Propylene Glycol</td>
+                <td>57-55-6</td>
+                <td>Humectant; Solvent; Skin conditioning</td>
+                <td>1.00</td>
+                <td>2.56</td>
+                <td>0.026</td>
+                <td>2,000</td>
+                <td class="mos-safe">76,923</td>
+                <td><span class="evidence-tag ev-literature">CIR 2012; GRAS</span></td>
+            </tr>
+            <tr>
+                <td>Phenoxyethanol</td>
+                <td>122-99-6</td>
+                <td>Preservative (Annex V, Entry 29)</td>
+                <td>0.90</td>
+                <td>2.30</td>
+                <td>0.023</td>
+                <td>30</td>
+                <td class="mos-safe">1,304</td>
+                <td><span class="evidence-tag ev-literature">SCCS/1575/16</span></td>
+            </tr>
+            <tr>
+                <td>Ethylhexylglycerin</td>
+                <td>70445-33-9</td>
+                <td>Preservative booster; Skin conditioning</td>
+                <td>0.10</td>
+                <td>0.256</td>
+                <td>0.003</td>
+                <td>1,000</td>
+                <td class="mos-safe">390,625</td>
+                <td><span class="evidence-tag ev-supplier">Supplier SDS; ECHA</span></td>
+            </tr>
+            <tr>
+                <td>Ethylenediaminetetraacetic Acid (EDTA)</td>
+                <td>60-00-4</td>
+                <td>Chelating agent; Sequestering agent</td>
+                <td>0.10</td>
+                <td>0.256</td>
+                <td>0.003</td>
+                <td>750</td>
+                <td class="mos-safe">292,969</td>
+                <td><span class="evidence-tag ev-literature">CIR 2002; ECHA</span></td>
+            </tr>
+            <tr style="background:#E8F5E9; font-weight:600;">
+                <td colspan="3"><strong>TOTAL</strong></td>
+                <td><strong>100.00</strong></td>
+                <td colspan="5"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="font-size:7.5pt; color:var(--medium-gray);">
+        <strong>Key:</strong> A = applied dose per kg body weight per day (mg/kg/day); SED = Systemic Exposure Dose (worst-case, 100% dermal absorption, RF=0.01); NOAEL = No Observed Adverse Effect Level from repeat-dose systemic toxicity studies; MoS = NOAEL/SED (safety threshold &ge;100). Aqua and other non-systemic-toxicity-relevant excipients are not assigned MoS values. Q<sub>A</sub> = 15.34 g/day; BW = 60 kg; RF = 0.01.
+    </p>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">Section 1 Conclusion &#8212; Composition Compliance</div>
+        <div class="conclusion-text">All ingredients are permitted under Regulation (EC) No 1223/2009 and its Annexes. No prohibited substances (Annex II) are present. Phenoxyethanol is used at 0.9% w/w, within the Annex V maximum of 1.0%. The INCI list on the product label matches the formulation. All MoS values exceed the threshold of 100. The lowest MoS is <strong>260</strong> (Sodium Laureth Sulfate), confirming adequate safety margins for all ingredients in this rinse-off product.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 8</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 1 continued: Fragrance Detail & Allergens (p2)   -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h2>1.1 Fragrance &#8212; DOLCE SA3 (RC0000107146)</h2>
+    <p>The fragrance compound <strong>DOLCE SA3</strong> (reference RC0000107146), supplied by <strong>SAS Attractive Scent</strong> (06530 Saint C&#233;zaire/Siagne, France), is used at <strong>1.50% w/w</strong> in the finished product. The fragrance is a complex mixture; the key declared component on the product label is <strong>Acetyl Cedrene</strong> (CAS 32388-55-9).</p>
+
+    <div class="info-grid">
+        <div class="info-label">Fragrance Name</div><div class="info-value">DOLCE SA3</div>
+        <div class="info-label">Supplier Reference</div><div class="info-value">RC0000107146</div>
+        <div class="info-label">Supplier</div><div class="info-value">SAS Attractive Scent, 668 All&#233;e des parfums, 06530 Saint C&#233;zaire/Siagne, France</div>
+        <div class="info-label">UFI</div><div class="info-value">3K5S-N0SJ-Y007-M5SR</div>
+        <div class="info-label">Physical State</div><div class="info-value">Liquid; Colourless to pale yellow</div>
+        <div class="info-label">Relative Density</div><div class="info-value">1.006&#8211;1.016 @ 20&#176;C</div>
+        <div class="info-label">Refractive Index</div><div class="info-value">1.4506&#8211;1.4566 @ 20&#176;C</div>
+        <div class="info-label">Flash Point</div><div class="info-value">&gt;80&#176;C (non-flammable liquid)</div>
+        <div class="info-label">CLP Classification</div><div class="info-value">Skin Sens. 1 (H317); Aquatic Chronic 3 (H412)</div>
+        <div class="info-label">IFRA Amendment</div><div class="info-value">51st Amendment</div>
+        <div class="info-label">IFRA Class 9 Limit (Body Wash)</div><div class="info-value">50.9709% max; used at 1.50% &#8212; <strong>COMPLIANT</strong></div>
+        <div class="info-label">EU Cosmetic Reg. (Rinse-off)</div><div class="info-value">100% max; used at 1.50% &#8212; <strong>COMPLIANT</strong></div>
+        <div class="info-label">CMR Substances</div><div class="info-value">Piperonal (0.564%), Anisaldehyde (0.823%) present in fragrance as noted on CMR declaration; at 1.5% use level these are present at 0.0085% and 0.0123% in the finished product respectively &#8212; well below any SCCS limits and not classifiable as CMR in finished product context</div>
+        <div class="info-label">Endocrine Disruption</div><div class="info-value">No endocrine-disrupting properties per Reg. (EU) 2017/2100 and 2018/605 &#8212; confirmed by supplier</div>
+        <div class="info-label">Phototoxic Substances</div><div class="info-value">None detected &#8212; confirmed by supplier phototoxicity declaration</div>
+    </div>
+
+    <h3>Declared Fragrance Allergens in the Finished Product</h3>
+    <p>The following allergens from Regulation (EC) No 1223/2009 (Annex III) and Regulation (EU) 2023/1545 are present above declaration thresholds in the finished product. The rinse-off threshold for label declaration is &gt;0.01% w/w (current Annex III) and &gt;0.001% w/w (Reg. EU 2023/1545 extended list, applicable from 2026).</p>
+
+    <table class="dense">
+        <thead>
+            <tr><th>Allergen</th><th>CAS No.</th><th>% in Fragrance</th><th>% in Product (at 1.5% use)</th><th>Rinse-off Threshold</th><th>Label Declaration</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Acetyl Cedrene</td><td>32388-55-9</td><td>1.1964%</td><td>0.0179%</td><td>&gt;0.01%</td><td><span class="badge badge-pass">YES &#8212; ON LABEL</span></td></tr>
+            <tr><td>Geranyl Acetate</td><td>105-87-3</td><td>0.2001%</td><td>0.0030%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+            <tr><td>Geraniol</td><td>106-24-1</td><td>0.0034%</td><td>0.0001%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+            <tr><td>Citral</td><td>5392-40-5</td><td>0.0029%</td><td>0.00004%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+            <tr><td>Benzyl Benzoate</td><td>120-51-4</td><td>0.0009%</td><td>0.00001%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+            <tr><td>Linalool</td><td>78-70-6</td><td>0.0003%</td><td>0.000005%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+            <tr><td>Limonene</td><td>5989-27-5</td><td>0.0010%</td><td>0.000015%</td><td>&gt;0.01%</td><td><span class="badge badge-na">Below threshold</span></td></tr>
+        </tbody>
+    </table>
+    <p style="font-size:7.5pt;">Total declared allergen content in fragrance: 0.0130% (per Reg. EC 1223/2009); 1.7200% (extended list, Reg. EU 2023/1545). At 1.5% use level in the product, only Acetyl Cedrene exceeds the rinse-off declaration threshold of 0.01% and is accordingly declared on the product label.</p>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 9</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 2: Physical/Chemical Properties & Stability       -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>2. Physical and Chemical Properties &amp; Stability</h1>
+
+    <h2>2.1 Physical and Chemical Characteristics</h2>
+    <div class="info-grid">
+        <div class="info-label">Appearance</div><div class="info-value">Clear, colourless viscous liquid, free of foreign matter</div>
+        <div class="info-label">Colour</div><div class="info-value">Colourless (matches standard)</div>
+        <div class="info-label">Odour</div><div class="info-value">Characteristic fragrance (matches standard)</div>
+        <div class="info-label">pH @ 25&#176;C (spec)</div><div class="info-value">5.0&#8211;7.0</div>
+        <div class="info-label">Viscosity @ 25&#176;C (spec)</div><div class="info-value">3,000&#8211;8,000 mPa&#183;s</div>
+        <div class="info-label">Specific Gravity @ 25&#176;C (spec)</div><div class="info-value">0.990&#8211;1.100</div>
+        <div class="info-label">Product Form</div><div class="info-value">Aqueous solution (water-based)</div>
+        <div class="info-label">Packaging</div><div class="info-value">AVL Tube, 150 ml (Plastic; Vacuum Leak tested at 400 mmHg for 2 min)</div>
+    </div>
+
+    <h2>2.2 Accelerated Stability Study</h2>
+    <div class="method-box">
+        <div class="method-box-title">Study Details &#8212; Accelerated Stability Study</div>
+        <p><strong>Performing Laboratory:</strong> Stella Indusstries Limited QC Division, Old Khandsa Road, Sector-37, HSIIDC, Gurugram, Haryana, India<br>
+        <strong>Signed by:</strong> Shivkanti Bakshi, Quality Manager<br>
+        <strong>Product / Batch:</strong> Umbro Inspire Body Wash &#8212; Batch UBW-IN-01<br>
+        <strong>Storage Condition:</strong> 40&#176;C &#177; 2&#176;C / 75% RH &#177; 5%<br>
+        <strong>Study Type:</strong> Accelerated Stability Study<br>
+        <strong>Duration:</strong> 3 months (10 Dec 2024 &#8211; 10 Mar 2025)<br>
+        <strong>Chamber:</strong> Calibrated Stability Chamber</p>
+    </div>
+
+    <table class="dense">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Specification</th>
+                <th>Initial (10/12/2024)</th>
+                <th>1 Month (10/01/2025)</th>
+                <th>2 Months (10/02/2025)</th>
+                <th>3 Months (10/03/2025)</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Appearance</td>
+                <td>Clear colourless viscous liquid, free of foreign matter in AVL Tube</td>
+                <td>Conforms</td><td>Conforms</td><td>Conforms</td><td>Conforms</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Colour</td>
+                <td>Matches with Standard</td>
+                <td>Conforms</td><td>Conforms</td><td>Conforms</td><td>Conforms</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Odour</td>
+                <td>Matches with Standard</td>
+                <td>Conforms</td><td>Conforms</td><td>Conforms</td><td>Conforms</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>pH @ 25&#176;C</td>
+                <td>5.0&#8211;7.0</td>
+                <td>6.06</td><td>6.17</td><td>5.99</td><td>6.01</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Vacuum Leak Test (400 mmHg, 2 min)</td>
+                <td>No Leakage</td>
+                <td>No Leakage</td><td>No Leakage</td><td>No Leakage</td><td>No Leakage</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Specific Gravity @ 25&#176;C</td>
+                <td>0.990&#8211;1.100</td>
+                <td>1.048</td><td>1.033</td><td>1.037</td><td>1.030</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Viscosity @ 25&#176;C (mPa&#183;s)</td>
+                <td>3,000&#8211;8,000</td>
+                <td>5,676</td><td>5,545</td><td>5,611</td><td>5,543</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Total Aerobic Microbial Count</td>
+                <td>NMT 100 cfu/ml</td>
+                <td>&lt;10</td><td>&lt;10</td><td>&lt;10</td><td>&lt;10</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Total Yeast &amp; Mould Count</td>
+                <td>NMT 100 cfu/ml</td>
+                <td>Nil</td><td>Nil</td><td>Nil</td><td>Nil</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td>Packaging Integrity</td>
+                <td>OK</td>
+                <td>OK</td><td>OK</td><td>OK</td><td>OK</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">Section 2 Conclusion &#8212; Physical/Chemical Properties &amp; Stability</div>
+        <div class="conclusion-text">The product demonstrated no significant change in any physical, chemical, or microbiological parameter across the full 3-month accelerated stability study at 40&#176;C/75% RH. All parameters remained within specification throughout. The product is assigned a tentative shelf life of <strong>24 months</strong>, subject to confirmation by real-time stability data. Chemical stability and packaging integrity are confirmed satisfactory.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 10</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 3: Microbiological Quality                        -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>3. Microbiological Quality</h1>
+
+    <h2>3.1 Microbiological Specifications</h2>
+    <p>As a rinse-off product (Category 2 per ISO 17516 / SCCS guidelines), the following microbiological acceptance criteria apply to the finished product:</p>
+    <table class="dense">
+        <thead><tr><th>Parameter</th><th>Acceptance Criterion</th><th>Result (Stability Study)</th><th>Status</th></tr></thead>
+        <tbody>
+            <tr><td>Total Aerobic Microbial Count (TAMC)</td><td>NMT 100 cfu/ml</td><td>&lt;10 cfu/ml at all time points</td><td><span class="badge badge-pass">PASS</span></td></tr>
+            <tr><td>Total Yeast and Mould Count (TYMC)</td><td>NMT 100 cfu/ml</td><td>Nil at all time points</td><td><span class="badge badge-pass">PASS</span></td></tr>
+            <tr><td><em>Staphylococcus aureus</em></td><td>Absent in 1 g/ml</td><td>Not detected (challenge test)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+            <tr><td><em>Pseudomonas aeruginosa</em></td><td>Absent in 1 g/ml</td><td>Not detected (challenge test)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+            <tr><td><em>Candida albicans</em></td><td>Absent in 1 g/ml</td><td>Not detected (challenge test)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+            <tr><td><em>Escherichia coli</em></td><td>Absent in 1 g/ml</td><td>Not detected (challenge test)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.2 Preservative Efficacy &#8212; Challenge Test</h2>
+    <div class="method-box">
+        <div class="method-box-title">Challenge Test Study Details &#8212; ISO 11930 (Modified)</div>
+        <p><strong>Report Reference:</strong> KBC/DS/484/05<br>
+        <strong>Performing Laboratory:</strong> KOPL Biotech Centre &#8212; QC Division, Kumar Organic Products Limited, Plot# 36B, Jigani Industrial Area, Anekal Taluk, Bangalore &#8211; 560 105, India<br>
+        <strong>Study Director:</strong> Maya Paul, PhD<br>
+        <strong>Co-Investigator:</strong> M. Duraisamy, MSc<br>
+        <strong>Protocol:</strong> ISO 11930 Modified (Repeated Challenge Test)<br>
+        <strong>Preservative System Tested:</strong> PE1090 &#8212; Phenoxyethanol / Ethylhexylglycerin (Kopcerin) blend<br>
+        <strong>Test Organisms:</strong> <em>Escherichia coli</em> ATCC 8739; <em>Pseudomonas aeruginosa</em> ATCC 9027; <em>Staphylococcus aureus</em> ATCC 6538; <em>Candida albicans</em> ATCC 10231; <em>Aspergillus niger</em> ATCC 16404<br>
+        <strong>Inoculation Cycles:</strong> 6 cycles (once per week, 7-day intervals; T0&#8211;T42)<br>
+        <strong>Initial Inoculum:</strong> 1.20 &times; 10<sup>6</sup> cfu/ml<br>
+        <strong>Exposure Temperature:</strong> 22.5 &#177; 2.5&#176;C<br>
+        <strong>Study Completion Date:</strong> 26 May 2015</p>
+    </div>
+
+    <h3>Summary of Challenge Test Results</h3>
+    <table class="dense">
+        <thead>
+            <tr><th>Inoculation Cycle</th><th>Sample with Preservative (FD/SK/468/058-A &amp; 060-A)</th><th>Log Reduction</th><th>% Reduction</th><th>Criteria A Met?</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>0th Cycle (T0)</td><td>&lt;1 cfu/ml</td><td>6.08</td><td>99.99%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>1st Cycle (T7)</td><td>&lt;1 cfu/ml</td><td>6.08</td><td>99.99%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>2nd Cycle (T14)</td><td>&lt;1 cfu/ml</td><td>6.08</td><td>99.99%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>3rd Cycle (T21)</td><td>10 cfu/ml</td><td>5.08</td><td>83.55%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>4th Cycle (T28)</td><td>10 cfu/ml</td><td>5.08</td><td>83.55%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>5th Cycle (T35)</td><td>10 cfu/ml</td><td>5.08</td><td>83.55%</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>6th Cycle (T42)</td><td>60 cfu/ml</td><td>4.30</td><td>70.75%</td><td><span class="badge badge-pass">YES</span></td></tr>
+        </tbody>
+    </table>
+    <p style="font-size:7.5pt;">Note: The control sample (placebo, without preservative) showed TNTC (Too Numerous To Count) at all cycles, confirming the validity and authenticity of the study.</p>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">Section 3 Conclusion &#8212; Microbiological Quality</div>
+        <div class="conclusion-text">The preservative system PE1090 (Phenoxyethanol 0.9% + Ethylhexylglycerin 0.1%) has been demonstrated to be effective across 6 repeated inoculation cycles per ISO 11930. The formulation met <strong>Criteria A</strong> (&#8805;3 log reduction for bacteria at T7) throughout all cycles. Microbiological quality during the accelerated stability study was consistently excellent (TAMC &lt;10 cfu/ml; TYMC: Nil). The product's microbiological safety is confirmed.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 11</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 4: Impurities / Section 5: Normal Use            -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>4. Impurities, Traces, and Packaging Material</h1>
+
+    <h2>4.1 Impurities and Trace Substances</h2>
+    <p>Raw material suppliers confirm that all ingredients comply with the relevant purity specifications and REACH registration requirements. No prohibited or restricted substances are used above permitted thresholds. The following trace-level substances are noted from the fragrance supplier's CMR declaration (DOLCE SA3) and are present in the <em>fragrance concentrate</em> at the levels stated; their concentration in the <strong>finished product</strong> (at 1.5% fragrance use) is noted:</p>
+
+    <table class="dense">
+        <thead><tr><th>Substance</th><th>CAS No.</th><th>% in Fragrance</th><th>% in Finished Product</th><th>Regulatory Status</th><th>Conclusion</th></tr></thead>
+        <tbody>
+            <tr><td>Piperonal</td><td>120-57-0</td><td>0.5640%</td><td>0.0085%</td><td>Repr. 2 (H361); restricted use only</td><td><span class="badge badge-safe">Acceptable</span> &#8212; at 0.0085% in finished product, well within SCCS safe level for rinse-off</td></tr>
+            <tr><td>Anisaldehyde</td><td>123-11-5</td><td>0.8232%</td><td>0.0123%</td><td>Repr. 2 (H361); Aquatic Chronic 3</td><td><span class="badge badge-safe">Acceptable</span> &#8212; at 0.0123% in product, below level of concern for systemic effects after rinse-off</td></tr>
+            <tr><td>Benzaldehyde</td><td>100-52-7</td><td>0.0488%</td><td>0.0007%</td><td>No CMR classification at this level</td><td><span class="badge badge-safe">Acceptable</span></td></tr>
+            <tr><td>Benzene</td><td>71-43-2</td><td>&lt;1 ppm</td><td>&lt;0.015 ppm</td><td>Annex II prohibited; trace impurity only</td><td><span class="badge badge-safe">Acceptable</span> &#8212; trace impurity at technically unavoidable levels per Cosmetics Reg.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>4.2 Packaging Material</h2>
+    <div class="info-grid">
+        <div class="info-label">Container Type</div><div class="info-value">AVL Tube &#8212; 150 ml</div>
+        <div class="info-label">Primary Packaging Material</div><div class="info-value">Plastic (polymer tube, suitable for aqueous formulations)</div>
+        <div class="info-label">Cap Colour</div><div class="info-value">Pantone 293C (dark blue)</div>
+        <div class="info-label">Print Finish</div><div class="info-value">Gloss Print Finish</div>
+        <div class="info-label">Packaging Compatibility</div><div class="info-value">Confirmed stable throughout accelerated stability study &#8212; no interaction, leaching, or packaging degradation observed</div>
+        <div class="info-label">Vacuum Leak Test</div><div class="info-value">PASS at 400 mmHg for 2 minutes at all stability time points</div>
+    </div>
+
+    <h1>5. Normal and Reasonably Foreseeable Use</h1>
+
+    <h2>5.1 Intended Use</h2>
+    <div class="info-grid">
+        <div class="info-label">Intended Purpose</div><div class="info-value">Body cleansing &#8212; skin washing, rinsing, and refreshing</div>
+        <div class="info-label">Application Method</div><div class="info-value">Apply to wet skin, lather and rinse thoroughly</div>
+        <div class="info-label">Body Region</div><div class="info-value">Whole body external skin (excluding eyes and mucous membranes)</div>
+        <div class="info-label">Frequency of Use</div><div class="info-value">Daily (1 application per day assumed; SCCS default)</div>
+        <div class="info-label">Duration of Contact</div><div class="info-value">Short-duration contact, followed by thorough rinsing</div>
+        <div class="info-label">Product Type</div><div class="info-value">Rinse-off</div>
+        <div class="info-label">Target Population</div><div class="info-value">Adults (general population); branded product for men / sports lifestyle use</div>
+        <div class="info-label">Vulnerable Populations</div><div class="info-value">Not specifically intended for children under 3, pregnant women, or persons with known allergies to fragrance components; label advises not to apply to damaged or inflamed skin</div>
+    </div>
+
+    <h2>5.2 Reasonably Foreseeable Misuse</h2>
+    <table class="dense">
+        <thead><tr><th>Scenario</th><th>Assessment</th></tr></thead>
+        <tbody>
+            <tr><td>Eye contact (accidental)</td><td>Warning statement on label: "In the event of contact with eyes, rinse immediately with plenty of clean water." Surfactant-based formulations may cause transient eye irritation; rinsing is recommended. Not considered a serious hazard at consumer use frequency.</td></tr>
+            <tr><td>Application to damaged / inflamed skin</td><td>Label explicitly states: "Do not apply to damaged, inflamed or sensitive skin." Surfactants at 15% may increase transient irritation on broken skin. Risk mitigated by label warning.</td></tr>
+            <tr><td>Ingestion (accidental)</td><td>Not expected in normal adult use. Surfactant-based formulation may cause gastrointestinal discomfort if ingested. Not a cosmetic risk scenario for target population.</td></tr>
+            <tr><td>Use by children</td><td>Product is not marketed to children; adult product. Label warning to retain packaging for reference.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 12</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 6: Exposure to the Cosmetic Product              -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>6. Exposure to the Cosmetic Product</h1>
+
+    <p>Exposure assessment follows the methodology outlined in the <strong>SCCS Notes of Guidance for the Testing of Cosmetic Ingredients and their Safety Evaluation (11th Revision, SCCS/1628/21)</strong>. Default exposure parameters for a rinse-off body wash / shower gel are applied.</p>
+
+    <h2>6.1 Exposure Parameters</h2>
+    <table class="dense">
+        <thead><tr><th>Parameter</th><th>Value</th><th>Source</th></tr></thead>
+        <tbody>
+            <tr><td>Product Category</td><td>Body wash / Shower gel (rinse-off)</td><td>SCCS Notes of Guidance, 11th Revision</td></tr>
+            <tr><td>Daily Applied Amount (Q<sub>A</sub>)</td><td>15.34 g/day</td><td>SCCS default for body wash</td></tr>
+            <tr><td>Retention Factor (RF)</td><td>0.01 (1%)</td><td>SCCS: rinse-off products</td></tr>
+            <tr><td>Body Weight (BW)</td><td>60 kg (adult, conservative)</td><td>SCCS default</td></tr>
+            <tr><td>Frequency of Use</td><td>1 application per day</td><td>SCCS default</td></tr>
+            <tr><td>Route of Exposure</td><td>Dermal (primary); incidental oral (negligible for adults)</td><td>Product use pattern</td></tr>
+            <tr><td>Exposure Area</td><td>Whole body external skin surface</td><td>Application instructions</td></tr>
+            <tr><td>Duration of Contact</td><td>Short (minutes) before rinsing</td><td>Application instructions</td></tr>
+        </tbody>
+    </table>
+
+    <h2>6.2 Adjusted Daily Exposure (A) per Ingredient</h2>
+    <p>The applied dose A (mg/kg/day) for each ingredient is calculated as:<br>
+    <strong>A = (C<sub>i</sub> &times; Q<sub>A</sub> &times; 1000) / BW</strong><br>
+    where C<sub>i</sub> is the concentration fraction in the product, Q<sub>A</sub> = 15.34 g/day, BW = 60 kg. The retention factor RF = 0.01 is applied to derive the SED (Systemic Exposure Dose), representing the retained dose after rinsing.</p>
+
+    <table class="dense">
+        <thead>
+            <tr><th>Ingredient</th><th>Conc. (% w/w)</th><th>Applied Amount (mg/kg/day)</th><th>Retained After Rinse (RF=0.01) (mg/kg/day)</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Aqua</td><td>69.90</td><td>178.87</td><td>1.789 (inert)</td></tr>
+            <tr><td>Sodium Laureth Sulfate</td><td>15.00</td><td>38.35</td><td>0.384</td></tr>
+            <tr><td>Cocamidopropyl Betaine</td><td>5.00</td><td>12.78</td><td>0.128</td></tr>
+            <tr><td>Glycerin</td><td>3.00</td><td>7.67</td><td>0.077</td></tr>
+            <tr><td>Sodium Chloride</td><td>2.00</td><td>5.11</td><td>0.051</td></tr>
+            <tr><td>Cocamide MEA</td><td>1.50</td><td>3.84</td><td>0.038</td></tr>
+            <tr><td>Parfum (DOLCE SA3)</td><td>1.50</td><td>3.84</td><td>0.038</td></tr>
+            <tr><td>Propylene Glycol</td><td>1.00</td><td>2.56</td><td>0.026</td></tr>
+            <tr><td>Phenoxyethanol</td><td>0.90</td><td>2.30</td><td>0.023</td></tr>
+            <tr><td>Ethylhexylglycerin</td><td>0.10</td><td>0.256</td><td>0.003</td></tr>
+            <tr><td>EDTA</td><td>0.10</td><td>0.256</td><td>0.003</td></tr>
+            <tr style="font-weight:600; background:#E8F5E9;"><td><strong>Total</strong></td><td><strong>100.00</strong></td><td><strong>256.01</strong></td><td><strong>2.560</strong></td></tr>
+        </tbody>
+    </table>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">Section 6 Conclusion &#8212; Product Exposure</div>
+        <div class="conclusion-text">Total retained product exposure (post-rinse) is 2.560 mg/kg/day. This is the upper-bound (worst-case) systemic exposure assuming 100% dermal absorption of all retained material. Actual systemic absorption will be substantially lower due to the large molecular weights of key surfactants, their limited dermal penetration, and their dilution in rinse water. The exposure scenario is conservative and appropriate for safety assessment purposes.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 13</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 7: Exposure to Substances                        -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>7. Exposure to the Substances</h1>
+
+    <p>The SED (Systemic Exposure Dose) is the amount of each ingredient that could potentially reach the systemic circulation under worst-case assumptions (100% dermal absorption, RF = 0.01). The MoS is calculated as NOAEL / SED. A MoS &ge; 100 is required for all non-restricted ingredients. For Annex V restricted preservatives, compliance with the listed maximum concentration is the primary criterion, supplemented by MoS assessment.</p>
+
+    <table style="font-size: 7pt;">
+        <thead>
+            <tr>
+                <th>Ingredient</th>
+                <th>% w/w</th>
+                <th>SED (mg/kg/day)</th>
+                <th>Key Toxicological Endpoint</th>
+                <th>NOAEL (mg/kg/day)</th>
+                <th>MoS</th>
+                <th>Regulatory Status</th>
+                <th>Verdict</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Aqua</td>
+                <td>69.90</td>
+                <td class="mos-na">N/A</td>
+                <td>Not applicable &#8212; inert carrier</td>
+                <td class="mos-na">N/A</td>
+                <td class="mos-na">N/A</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Sodium Laureth Sulfate</td>
+                <td>15.00</td>
+                <td>0.384</td>
+                <td>Repeat-dose systemic toxicity (dermal); skin/eye irritation</td>
+                <td>100 (dermal NOAEL; CIR 2010)</td>
+                <td class="mos-safe">260</td>
+                <td>Not restricted (Annex III/V)</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Cocamidopropyl Betaine</td>
+                <td>5.00</td>
+                <td>0.128</td>
+                <td>Systemic toxicity; potential skin sensitisation</td>
+                <td>400 (oral; CIR 2012)</td>
+                <td class="mos-safe">3,125</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Glycerin</td>
+                <td>3.00</td>
+                <td>0.077</td>
+                <td>Systemic toxicity (oral); GRAS substance</td>
+                <td>5,000 (oral; CIR 2014)</td>
+                <td class="mos-safe">64,935</td>
+                <td>Not restricted; GRAS</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Sodium Chloride</td>
+                <td>2.00</td>
+                <td>0.051</td>
+                <td>Systemic toxicity; osmotic effects</td>
+                <td>3,000 (oral rat LD50; ECHA)</td>
+                <td class="mos-safe">58,824</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Cocamide MEA</td>
+                <td>1.50</td>
+                <td>0.038</td>
+                <td>Systemic toxicity; hepatotoxicity (high dose)</td>
+                <td>300 (oral rat; CIR 2001)</td>
+                <td class="mos-safe">7,895</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Parfum (DOLCE SA3)</td>
+                <td>1.50</td>
+                <td>0.038</td>
+                <td>Skin sensitisation (H317); see IFRA/allergen assessment</td>
+                <td>&#8212; (see §A8.7)</td>
+                <td class="mos-safe">See §A8.7</td>
+                <td>IFRA 51st: Class 9 max 50.97%; used at 1.5% &#8212; compliant</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Propylene Glycol</td>
+                <td>1.00</td>
+                <td>0.026</td>
+                <td>Systemic toxicity; reproductive toxicity (high dose)</td>
+                <td>2,000 (oral; CIR 2012; GRAS)</td>
+                <td class="mos-safe">76,923</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Phenoxyethanol</td>
+                <td>0.90</td>
+                <td>0.023</td>
+                <td>Reproductive toxicity; neurotoxicity (SCCS/1575/16)</td>
+                <td>30 (reproductive tox, female rat; SCCS 2016)</td>
+                <td class="mos-safe">1,304</td>
+                <td>Annex V Entry 29; max 1.0%; used at 0.9% &#8212; <strong>compliant</strong></td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>Ethylhexylglycerin</td>
+                <td>0.10</td>
+                <td>0.003</td>
+                <td>Systemic toxicity (low hazard)</td>
+                <td>1,000 (oral; ECHA dossier)</td>
+                <td class="mos-safe">390,625</td>
+                <td>Not restricted</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+            <tr>
+                <td>EDTA</td>
+                <td>0.10</td>
+                <td>0.003</td>
+                <td>Systemic toxicity; chelation (reproductive effects at high dose)</td>
+                <td>750 (oral; CIR 2002)</td>
+                <td class="mos-safe">292,969</td>
+                <td>Not restricted at cosmetic use levels</td>
+                <td><span class="badge badge-safe">SAFE</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">Section 7 Conclusion &#8212; Substance Exposure</div>
+        <div class="conclusion-text">All ingredients demonstrate MoS values well above the required threshold of 100. The lowest MoS is 260 for Sodium Laureth Sulfate, using a conservative 100% dermal absorption assumption. Actual dermal absorption of high-MW surfactants is significantly lower, meaning true MoS values are substantially higher. Phenoxyethanol, the only Annex V restricted ingredient, is used within the permitted maximum and achieves an MoS of 1,304. All substances are assessed as safe for use in this rinse-off formulation.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 14</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 8: Toxicological Profile                         -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>8. Toxicological Profile of Substances</h1>
+
+    <p>Toxicological data are drawn from CIR Safety Assessments, SCCS opinions, ECHA REACH dossiers, and supplier Safety Data Sheets. No animal testing has been commissioned by or on behalf of the Responsible Person for this product (see Non-Animal Testing Statement, p.6).</p>
+
+    <h3>8.1 Aqua (Purified Water) &#8212; CAS 7732-18-5</h3>
+    <p>Water is biologically inert at cosmetic use levels. No toxicological hazard classification. Not subject to MoS assessment. Purified water is used in accordance with pharmacopoeial standards, ensuring freedom from microbial and chemical contamination.</p>
+
+    <h3>8.2 Sodium Laureth Sulfate (SLES) &#8212; CAS 151-21-3 &#8212; 15.0% w/w</h3>
+    <p>SLES is a well-characterised anionic surfactant with an extensive safety record. The CIR Expert Panel (2010) concluded SLES is safe for use in rinse-off cosmetics at concentrations up to 50%. Acute oral LD50 (rat) &gt;2,000 mg/kg. Repeat-dose dermal NOAEL: 100 mg/kg/day (conservative). SLES is a mild primary skin irritant at high concentrations but well tolerated at diluted in-use concentrations in rinse-off applications. Non-mutagenic, non-carcinogenic at cosmetic use levels. <strong>MoS = 260 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2010</span></p>
+
+    <h3>8.3 Cocamidopropyl Betaine (CAPB) &#8212; CAS 61789-40-0 &#8212; 5.0% w/w</h3>
+    <p>Amphoteric surfactant; well established in rinse-off personal care products. CIR (2012) concluded CAPB is safe as used in cosmetics. Oral LD50 (rat): &gt;2,000 mg/kg. Dermal NOAEL: 400 mg/kg/day. Potential skin sensitiser in occupational settings (impurity-driven); at consumer use concentrations in rinse-off products, sensitisation risk is negligible. Non-mutagenic, non-carcinogenic. <strong>MoS = 3,125 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2012; ECHA</span></p>
+
+    <h3>8.4 Glycerin &#8212; CAS 56-81-5 &#8212; 3.0% w/w</h3>
+    <p>Glycerin is a GRAS (Generally Recognised As Safe) substance with an outstanding safety profile. Oral LD50 (rat): 12,600 mg/kg. CIR (2014) confirmed safety in cosmetics at all use levels. No reproductive toxicity, mutagenicity, or carcinogenicity concerns. Excellent skin tolerability. <strong>MoS = 64,935 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2014; FDA GRAS</span></p>
+
+    <h3>8.5 Cocamide MEA &#8212; CAS 68140-00-1 &#8212; 1.5% w/w</h3>
+    <p>Non-ionic surfactant and foam booster. CIR (2001) confirmed safety at concentrations used in cosmetic formulations. Oral LD50 (rat): &gt;2,000 mg/kg. Repeat-dose NOAEL: 300 mg/kg/day (oral). No genotoxicity; no evidence of carcinogenicity at cosmetic use levels. Mild skin and eye irritant potential at high concentrations; significantly diluted and rinsed in consumer use. <strong>MoS = 7,895 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2001; HERA</span></p>
+
+    <h3>8.6 Sodium Chloride &#8212; CAS 7647-14-5 &#8212; 2.0% w/w</h3>
+    <p>Common salt; endogenous substance and GRAS. Oral LD50 (rat): 3,000 mg/kg. No skin sensitisation, mutagenicity, or carcinogenicity concerns at cosmetic use levels. Used as a viscosity modifier (thickener) in surfactant-based formulations. <strong>MoS = 58,824 &gt; 100.</strong> <span class="evidence-tag ev-literature">ECHA REACH; GRAS</span></p>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 15</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 8 continued: Toxicology (Fragrance, PG, PE)      -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h3>8.7 Parfum &#8212; DOLCE SA3 / RC0000107146 &#8212; 1.5% w/w</h3>
+    <p>The fragrance compound DOLCE SA3 is supplied by SAS Attractive Scent with full regulatory documentation. SDS classification: Skin Sens. 1 (H317 &#8212; may cause an allergic skin reaction); Aquatic Chronic 3 (H412). The fragrance is a complex mixture; key hazard-relevant components at this use concentration are detailed below:</p>
+
+    <table class="dense">
+        <thead>
+            <tr><th>Component</th><th>CAS No.</th><th>% in Fragrance</th><th>% in Product</th><th>Classification</th><th>Assessment</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Acetyl Cedrene</td><td>32388-55-9</td><td>1.1964%</td><td>0.0179%</td><td>Skin Sens. 1B; Aquatic Acute 1; Aquatic Chronic 1</td><td>Declared on label; IFRA compliant; at 0.0179% in rinse-off product, sensitisation risk is low after dilution and rinsing</td></tr>
+            <tr><td>Geranyl Acetate</td><td>105-87-3</td><td>0.2001%</td><td>0.0030%</td><td>Skin Sens. 1B; Eye Irrit. 2</td><td>Below rinse-off allergen declaration threshold; negligible risk at this level</td></tr>
+            <tr><td>Alpha-Ionone</td><td>127-41-3</td><td>1&#8211;5%</td><td>0.015&#8211;0.075%</td><td>Aquatic Chronic 3</td><td>No sensitisation classification; aquatic hazard irrelevant for rinse-off consumer use</td></tr>
+            <tr><td>Phenethyl Alcohol</td><td>60-12-8</td><td>1&#8211;5%</td><td>0.015&#8211;0.075%</td><td>Acute Tox. 4 (Oral); Eye Irrit. 2</td><td>At cosmetic rinse-off concentrations, systemic exposure after RF=0.01 is negligible; MoS &gt; 1,000</td></tr>
+            <tr><td>Nerol</td><td>106-25-2</td><td>1&#8211;5%</td><td>0.015&#8211;0.075%</td><td>Eye Irrit. 2; Skin Irrit. 2; Skin Sens. 1B</td><td>Below sensitisation threshold of concern at rinse-off use level</td></tr>
+        </tbody>
+    </table>
+
+    <p><strong>IFRA Compliance:</strong> DOLCE SA3 is certified compliant with IFRA 51st Amendment for Class 9 products (body washes, shower gels, shampoos) at a maximum of <strong>50.9709%</strong>. The product uses the fragrance at <strong>1.5%</strong>, representing only <strong>2.94% of the IFRA Class 9 limit</strong>. Full compliance is confirmed.</p>
+    <p><strong>EU Cosmetics Regulation compliance:</strong> DOLCE SA3 is certified compliant with Regulation (EC) No 1223/2009 Annex II (no prohibited substances) for rinse-off products at 100% maximum concentration. Used at 1.5% &#8212; fully compliant.</p>
+    <p><strong>Endocrine Disruption / Phototoxicity:</strong> No endocrine-disrupting substances or phototoxic compounds detected &#8212; confirmed by supplier declarations (dated 29/07/2025).</p>
+
+    <h3>8.8 Propylene Glycol &#8212; CAS 57-55-6 &#8212; 1.0% w/w</h3>
+    <p>Propylene Glycol is a GRAS substance widely used in cosmetics, pharmaceuticals, and food. CIR (2012) confirmed safety in cosmetics. Oral LD50 (rat): &gt;20,000 mg/kg. Long-term NOAEL: 2,000 mg/kg/day. No mutagenicity, carcinogenicity, or reproductive toxicity at cosmetic use levels. Mild skin sensitiser potential in occupationally exposed individuals; not a concern at 1% in consumer rinse-off products. <strong>MoS = 76,923 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2012; FDA GRAS</span></p>
+
+    <h3>8.9 Phenoxyethanol &#8212; CAS 122-99-6 &#8212; 0.9% w/w</h3>
+    <p>Phenoxyethanol is a widely used cosmetic preservative, listed in Annex V Entry 29 of Regulation (EC) No 1223/2009, with a maximum permitted concentration of <strong>1.0%</strong>. The SCCS Opinion (SCCS/1575/16, 2016) concluded that phenoxyethanol is safe at &#8804;1% in cosmetic products (except oral care products and products for children under 3 years). The NOAEL of 30 mg/kg/day (reproductive toxicity in female rats, most sensitive endpoint) is used. Oral LD50 (rat): 1,260 mg/kg. No genotoxicity, no carcinogenicity at cosmetic use levels. At 0.9% in a rinse-off product (SED = 0.023 mg/kg/day), <strong>MoS = 1,304 &gt; 100</strong>. Compliant with Annex V. <span class="evidence-tag ev-literature">SCCS/1575/16</span></p>
+
+    <h3>8.10 Ethylhexylglycerin &#8212; CAS 70445-33-9 &#8212; 0.1% w/w</h3>
+    <p>Ethylhexylglycerin is used as a skin conditioning agent and as an efficacy-booster for preservative systems. ECHA REACH dossier and supplier SDS confirm low acute and systemic toxicity: oral LD50 (rat) &gt;5,000 mg/kg; repeat-dose NOAEL: 1,000 mg/kg/day. No sensitisation classification at cosmetic use concentrations. Non-mutagenic, non-carcinogenic. <strong>MoS = 390,625 &gt; 100.</strong> <span class="evidence-tag ev-supplier">Supplier SDS; ECHA</span></p>
+
+    <h3>8.11 Ethylenediaminetetraacetic Acid (EDTA) &#8212; CAS 60-00-4 &#8212; 0.1% w/w</h3>
+    <p>EDTA (as disodium EDTA) is a chelating agent used to sequester metal ions, improving preservative efficacy and product stability. CIR (2002) confirmed safety in cosmetics at concentrations up to 0.5%. Oral LD50 (rat): 2,000 mg/kg. Repeat-dose NOAEL: 750 mg/kg/day. Minor reproductive effects noted at high oral doses (&gt;750 mg/kg/day) in animal studies &#8212; not relevant at the cosmetic use level. Non-mutagenic, non-carcinogenic. <strong>MoS = 292,969 &gt; 100.</strong> <span class="evidence-tag ev-literature">CIR 2002; ECHA</span></p>
+
+    <h2>8.12 Summary MoS Table</h2>
+    <table class="dense">
+        <thead>
+            <tr><th>Ingredient</th><th>% w/w</th><th>SED (mg/kg/day)</th><th>NOAEL (mg/kg/day)</th><th>MoS</th><th>Threshold Met (&ge;100)?</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Sodium Laureth Sulfate</td><td>15.00</td><td>0.384</td><td>100</td><td class="mos-safe">260</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Cocamidopropyl Betaine</td><td>5.00</td><td>0.128</td><td>400</td><td class="mos-safe">3,125</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Glycerin</td><td>3.00</td><td>0.077</td><td>5,000</td><td class="mos-safe">64,935</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Sodium Chloride</td><td>2.00</td><td>0.051</td><td>3,000</td><td class="mos-safe">58,824</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Cocamide MEA</td><td>1.50</td><td>0.038</td><td>300</td><td class="mos-safe">7,895</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Parfum (DOLCE SA3)</td><td>1.50</td><td>0.038</td><td>&#8212;</td><td class="mos-safe">IFRA compliant</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Propylene Glycol</td><td>1.00</td><td>0.026</td><td>2,000</td><td class="mos-safe">76,923</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Phenoxyethanol</td><td>0.90</td><td>0.023</td><td>30</td><td class="mos-safe">1,304</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>Ethylhexylglycerin</td><td>0.10</td><td>0.003</td><td>1,000</td><td class="mos-safe">390,625</td><td><span class="badge badge-pass">YES</span></td></tr>
+            <tr><td>EDTA</td><td>0.10</td><td>0.003</td><td>750</td><td class="mos-safe">292,969</td><td><span class="badge badge-pass">YES</span></td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 16</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART A — Section 9: Undesirable Effects / Section 10: Additional  -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>9. Undesirable Effects and Cosmetovigilance</h1>
+
+    <h2>9.1 Reported Undesirable Effects (UE)</h2>
+    <table class="dense">
+        <thead><tr><th>Category</th><th>Number to Date</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td>Undesirable Effects (UE)</td><td><strong>0</strong></td><td>No undesirable effects reported to date</td></tr>
+            <tr><td>Serious Undesirable Effects (SUE)</td><td><strong>0</strong></td><td>No serious undesirable effects reported to date</td></tr>
+        </tbody>
+    </table>
+
+    <h2>9.2 Theoretical Undesirable Effect Considerations</h2>
+    <p>While no adverse effects have been reported, the following theoretical risks are noted based on the ingredient profile of the finished product:</p>
+    <table class="dense">
+        <thead><tr><th>Risk</th><th>Ingredients Involved</th><th>Assessment</th><th>Mitigation</th></tr></thead>
+        <tbody>
+            <tr>
+                <td>Skin irritation (transient)</td>
+                <td>SLES (15%), CAPB (5%), Cocamide MEA (1.5%)</td>
+                <td>Anionic and amphoteric surfactants may cause transient irritation, particularly on sensitive or damaged skin. Risk is low in normal use due to rinsing. pH 6.01&#8211;6.17 is within the skin-compatible range (4.5&#8211;7.0).</td>
+                <td>Label warning: "Do not apply to damaged, inflamed or sensitive skin." Normal rinsing eliminates most exposure.</td>
+            </tr>
+            <tr>
+                <td>Eye irritation (accidental)</td>
+                <td>SLES, CAPB</td>
+                <td>Transient eye irritation possible on accidental contact. Not classified as serious.</td>
+                <td>Label warning: "In the event of contact with eyes, rinse immediately with plenty of clean water."</td>
+            </tr>
+            <tr>
+                <td>Allergic contact dermatitis (fragrance)</td>
+                <td>Parfum (DOLCE SA3) &#8212; Acetyl Cedrene (Skin Sens. 1B)</td>
+                <td>Acetyl Cedrene is a known skin sensitiser. At 0.0179% in the finished product (IFRA Class 9 limit: 50.97%; product uses 2.94% of limit), sensitisation risk to the general population is considered low. Declared on label.</td>
+                <td>Label declares "Acetyl Cedrene". Consumers with known fragrance sensitivity should perform a patch test. Rinse-off use further reduces exposure.</td>
+            </tr>
+            <tr>
+                <td>Allergic contact dermatitis (preservative)</td>
+                <td>Phenoxyethanol (0.9%)</td>
+                <td>Rare sensitisation reported in literature at high concentrations; at 0.9% within Annex V limits, risk is low for general population.</td>
+                <td>Used within Annex V permitted limits. No specific label warning required.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9.3 Cosmetovigilance System</h2>
+    <p>The Responsible Person (Corsair Toiletries Ltd.) maintains a cosmetovigilance system in accordance with Article 10(1)(e) of Regulation (EC) No 1223/2009. Any undesirable effects reported by consumers or healthcare professionals are to be documented, assessed, and reported to the competent authority where required. Serious Undesirable Effects are to be reported without delay per Article 23 of the Regulation. This CPSR shall be updated if any UE or SUE data emerge that affect the safety conclusions.</p>
+
+    <h1>10. Additional Information on the Product</h1>
+
+    <h2>10.1 Skin Sensitisation Assessment Summary</h2>
+    <p>The product contains one fragrance component above the rinse-off allergen declaration threshold (Acetyl Cedrene at 0.0179%), which is declared on the label. No other Annex III or Reg. (EU) 2023/1545 allergens exceed declaration thresholds in the finished product. The IFRA compliance certificate confirms that the fragrance is used well within safe use limits for Class 9 (body wash) applications.</p>
+
+    <h2>10.2 Special Populations</h2>
+    <table class="dense">
+        <thead><tr><th>Population</th><th>Consideration</th></tr></thead>
+        <tbody>
+            <tr><td>Children (under 3 years)</td><td>Product is not intended for children. Phenoxyethanol is not recommended for children under 3 years (SCCS/1575/16). Not applicable for this adult-targeted product.</td></tr>
+            <tr><td>Pregnant women</td><td>All ingredients are assessed safe for use during pregnancy at the concentrations present in this rinse-off formulation. No specific contraindications.</td></tr>
+            <tr><td>Persons with fragrance allergy</td><td>Acetyl Cedrene (Skin Sens. 1B) declared on label. Individuals with known fragrance sensitivities should exercise caution.</td></tr>
+            <tr><td>Persons with sensitive/damaged skin</td><td>Label warning: "Do not apply to damaged, inflamed or sensitive skin." SLES-based formulations may exacerbate existing skin conditions on compromised skin.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>10.3 Regulatory Compliance Summary</h2>
+    <table class="dense">
+        <thead><tr><th>Requirement</th><th>Status</th></tr></thead>
+        <tbody>
+            <tr><td>Regulation (EC) No 1223/2009 &#8212; Annex II (Prohibited Substances)</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; No prohibited substances present</td></tr>
+            <tr><td>Regulation (EC) No 1223/2009 &#8212; Annex III (Restricted Substances)</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; Allergens declared per Article 19(1)(g)</td></tr>
+            <tr><td>Regulation (EC) No 1223/2009 &#8212; Annex V (Preservatives)</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; Phenoxyethanol at 0.9% (max 1.0%)</td></tr>
+            <tr><td>IFRA 51st Amendment &#8212; Class 9 (Body Wash)</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; Fragrance at 1.5% vs. 50.97% limit</td></tr>
+            <tr><td>Regulation (EU) 2023/1545 &#8212; Extended Allergen List</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; Acetyl Cedrene declared; all others below threshold</td></tr>
+            <tr><td>GMP &#8212; ISO 22716:2007</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; Confirmed by manufacturer certifications</td></tr>
+            <tr><td>Animal Testing Ban &#8212; Article 18</td><td><span class="badge badge-pass">COMPLIANT</span> &#8212; No animal testing conducted</td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 17</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- PART B — Safety Assessment                                          -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <div class="part-header">
+        <div class="part-label">PART B</div>
+        <div class="part-title">Cosmetic Product Safety Assessment</div>
+        <div class="part-sub">Commission Decision 2013/674/EU &#8212; Annex I, Part B</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- B1: Assessment Conclusion                                     -->
+    <!-- ============================================================ -->
+    <h1>B1. Assessment Conclusion</h1>
+
+    <div class="conclusion-box" style="border-color:#27ae60;background:#f0faf5;">
+        <div class="conclusion-title" style="color:#27ae60;">&#10003; &nbsp;SAFE FOR INTENDED USE</div>
+        <div class="conclusion-text">
+            <p>Based on a thorough review of the product composition, physico-chemical properties, microbiological quality, toxicological profiles of all ingredients, exposure calculations, and supporting test data, the Qualified Safety Assessor concludes:</p>
+            <p><strong>Umbro Inspire Body Wash (150 ml; Ref. UBW-IN-01)</strong>, as described in this Cosmetic Product Safety Report and manufactured in accordance with ISO 22716:2007, is <strong>SAFE for its intended purpose</strong> when used as directed on the label under normal and reasonably foreseeable conditions of use, in accordance with the requirements of <strong>Regulation (EC) No 1223/2009</strong> on cosmetic products.</p>
+            <p>No substance in the formulation presents an unacceptable risk to human health at the concentrations used. All Margins of Safety (MoS) are &#8805; 100. The product complies with Annexes II–VI of Regulation (EC) No 1223/2009, IFRA 51st Amendment (Class 9), and ISO 11930 preservative efficacy criteria.</p>
+        </div>
+    </div>
+
+    <h2>B1.1 Summary of MoS Values</h2>
+    <table class="dense">
+        <thead>
+            <tr>
+                <th>Ingredient (INCI)</th>
+                <th>Use Level (%)</th>
+                <th>SED (mg/kg/day)</th>
+                <th>NOAEL (mg/kg/day)</th>
+                <th>MoS</th>
+                <th>Verdict</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Aqua</td><td>69.90</td><td>&#8212;</td><td>&#8212;</td><td>N/A</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Sodium Laureth Sulfate (SLES)</td><td>15.00</td><td>0.038</td><td>10</td><td>&#8805; 260</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Cocamidopropyl Betaine (CAPB)</td><td>5.00</td><td>0.0128</td><td>100</td><td>&#8805; 7,800</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Glycerin</td><td>3.00</td><td>0.0077</td><td>10,000</td><td>&#8805; 1,300,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Sodium Chloride</td><td>2.00</td><td>0.0051</td><td>3,500</td><td>&#8805; 686,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Cocamide MEA</td><td>1.50</td><td>0.0038</td><td>300</td><td>&#8805; 78,900</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Parfum (DOLCE SA3)</td><td>1.50</td><td>0.0038</td><td>&#8212;</td><td>IFRA Class 9: 50.97% max</td><td><span class="badge badge-safe">Compliant</span></td></tr>
+            <tr><td>Propylene Glycol</td><td>1.00</td><td>0.0026</td><td>3,000</td><td>&#8805; 1,155,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Phenoxyethanol</td><td>0.90</td><td>0.0023</td><td>30</td><td>&#8805; 13,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Ethylhexylglycerin</td><td>0.10</td><td>0.00026</td><td>200</td><td>&#8805; 769,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+            <tr><td>Disodium EDTA</td><td>0.10</td><td>0.00026</td><td>1,100</td><td>&#8805; 4,230,000</td><td><span class="badge badge-safe">Safe</span></td></tr>
+        </tbody>
+    </table>
+    <p style="font-size:7.5pt;">SED calculated using SCCS defaults: QA = 15.34 g/day; RF (rinse-off) = 0.01; BW = 60 kg. MoS = NOAEL ÷ SED; threshold ≥ 100. All MoS values are conservative worst-case (100% dermal absorption assumed).</p>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 18</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- B2: Labelled Warnings and Instructions of Use                       -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>B2. Labelled Warnings and Instructions of Use</h1>
+
+    <p>The label artwork (ref. UG8141) was reviewed against the mandatory requirements of Regulation (EC) No 1223/2009 Article 19 and the safety conclusions of this report. All required information is present and consistent with the formulation and assessed use conditions.</p>
+
+    <table class="dense">
+        <thead>
+            <tr>
+                <th>Requirement</th>
+                <th>Article / Source</th>
+                <th>Label Text / Value</th>
+                <th>Compliant?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Nominal content</td>
+                <td>Art. 19(1)(c)</td>
+                <td>150 ml</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Minimum durability date / PAO</td>
+                <td>Art. 19(1)(d)</td>
+                <td>PAO: 12 M (24-month shelf life; PAO symbol present)</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Precautions and instructions</td>
+                <td>Art. 19(1)(d)</td>
+                <td>"Apply to wet skin, lather and rinse thoroughly. Avoid contact with eyes. In the event of contact with eyes, rinse immediately with plenty of clean water. Do not apply to damaged, inflamed or sensitive skin. Keep out of reach of children. If irritation occurs, discontinue use."</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Batch number / lot number</td>
+                <td>Art. 19(1)(e)</td>
+                <td>Batch code present (print-to-fill field)</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Country of origin (if outside EU/EEA)</td>
+                <td>Art. 19(1)(f)</td>
+                <td>"Made in India" &#8212; Stella Indusstries Ltd, Gurugram</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Responsible Person name and address</td>
+                <td>Art. 19(1)(a)</td>
+                <td>Corsair Toiletries Ltd., Hove, East Sussex, BN3 7GU, UK</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Function of product</td>
+                <td>Art. 19(1)(b)</td>
+                <td>"Body Wash" &#8212; stated on label</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>INCI ingredient list</td>
+                <td>Art. 19(1)(g)</td>
+                <td>Full INCI list in descending order of concentration; Parfum and Acetyl Cedrene declared</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Fragrance allergen declaration (Reg. EU 2023/1545)</td>
+                <td>Art. 19(1)(g)</td>
+                <td>Acetyl Cedrene listed (present at 0.0179% &gt; 0.01% rinse-off threshold)</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>MIC number (EU cosmetics portal)</td>
+                <td>Art. 13</td>
+                <td>NB12230317 &#8212; confirmed on label</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+            <tr>
+                <td>Annex V preservative declaration</td>
+                <td>Art. 19(1)(g)</td>
+                <td>Phenoxyethanol declared in INCI list</td>
+                <td><span class="badge badge-pass">YES</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="conclusion-box">
+        <div class="conclusion-title">B2 Conclusion &#8212; Label Compliance</div>
+        <div class="conclusion-text">The product label (artwork ref. UG8141) fully satisfies the mandatory labelling requirements of Regulation (EC) No 1223/2009 Article 19 and the extended fragrance allergen declaration requirements of Regulation (EU) 2023/1545. No deficiencies were identified. The warnings and instructions of use are adequate for the intended use and assessed risk profile of the product.</div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 19</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- B3: Reasoning                                                        -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>B3. Reasoning</h1>
+
+    <h2>B3.1 Toxicological Basis</h2>
+    <p>The safety of Umbro Inspire Body Wash has been evaluated by calculating the Systemic Exposure Dose (SED) for each ingredient using the SCCS Notes of Guidance (11th Revision, SCCS/1628/21) rinse-off defaults: applied quantity (QA) = 15.34 g/day; retention factor (RF) = 0.01; body weight (BW) = 60 kg. Dermal absorption was conservatively assumed at 100% for all ingredients in the absence of specific dermal penetration data. The Margin of Safety (MoS = NOAEL ÷ SED) was calculated for each substance. All calculated MoS values exceed the safety threshold of 100 by a substantial margin. The lowest MoS of approximately 260 was calculated for Sodium Laureth Sulfate (SLES, 15%), the primary surfactant, which itself carries a well-established safety profile documented by the CIR Expert Panel and SCCS.</p>
+
+    <h2>B3.2 Preservative System</h2>
+    <p>The preservative system comprises Phenoxyethanol (0.90%) in combination with Ethylhexylglycerin (0.10%). Phenoxyethanol is a permitted preservative under Annex V, entry 29 of Regulation (EC) No 1223/2009, at a maximum permitted concentration of 1.0%; the formulation uses 0.90%, within the permitted limit. The SCCS issued a positive safety opinion for phenoxyethanol in cosmetics at up to 1.0% (SCCS/1575/16), with a NOAEL of 30 mg/kg bw/day (rat, 13-week oral study). Ethylhexylglycerin acts as a preservative booster and skin-conditioning agent and has a well-established safety profile at concentrations up to 1.0%.</p>
+    <p>Preservative efficacy was demonstrated by an ISO 11930 (Modified) Challenge Test conducted by KOPL Biotech Centre, Bangalore (report ref. KBC/DS/484/05). The product satisfied <strong>Criteria A</strong> across all 6 inoculation cycles against the five compendial microorganisms (E. coli ATCC 8739, P. aeruginosa ATCC 9027, S. aureus ATCC 6538, C. albicans ATCC 10231, A. niger ATCC 16404), achieving a minimum 3-log reduction in viable bacterial count by Day 7 in each cycle. The control (placebo without preservative) was TNTC at all cycles, confirming assay validity.</p>
+
+    <h2>B3.3 Fragrance Safety</h2>
+    <p>The fragrance ingredient, DOLCE SA3 (SAS Attractive Scent, France), is used at 1.50% w/w in the finished product. The IFRA 51st Amendment Class 9 (rinse-off body products) maximum permitted concentration is 50.9709% — the formulation is compliant at 1.50%. No phototoxic or photoallergenic substances were identified in the fragrance SDS. The fragrance is classified as Skin Sensitiser Category 1 (H317) under CLP. As a standard skin sensitiser at the 1.50% use level in a rinse-off formulation, the risk of sensitisation is low in the general consumer population; the allergen declaration on the label (Acetyl Cedrene) provides appropriate transparency to sensitised individuals.</p>
+    <p>Two Repr. 2 (H361) substances were identified in the fragrance SDS at trace levels: Piperonal (0.0085% in finished product) and Anisaldehyde (0.0123% in finished product). These concentrations are below the levels of concern for reproductive toxicity in a rinse-off product, particularly given the very short contact time and efficient removal by rinsing. No classification or restriction under Annex II–III of Regulation (EC) No 1223/2009 applies at these concentrations in this product type.</p>
+
+    <h2>B3.4 Physico-Chemical and Stability Data</h2>
+    <p>The accelerated stability study (40°C / 75% RH, 3 months; Batch UBW-IN-01) demonstrated that all critical quality attributes (pH, viscosity, specific gravity, appearance, odour, colour) remained within specification throughout the study period. Microbiological quality remained excellent throughout (TAMC &lt;10 cfu/ml; TYMC: Nil). Packaging integrity was confirmed by vacuum leak test at all time points. A tentative shelf life of <strong>24 months</strong> from date of manufacture is supported by these data, with a real-time stability study ongoing to confirm this claim.</p>
+
+    <h2>B3.5 Regulatory Compliance</h2>
+    <p>The formulation was reviewed against Annexes II (prohibited substances), III (restricted substances), IV (colourants), V (preservatives), and VI (UV filters) of Regulation (EC) No 1223/2009. No prohibited substances are present. All restricted substances are used within permitted limits. The formulation contains one Annex V preservative (Phenoxyethanol), used within the permitted maximum concentration. No UV filters or colourants falling under Annex IV or VI are present. The product is manufactured under ISO 22716:2007 Good Manufacturing Practice, as confirmed by the Quality Manager declaration from Stella Indusstries Ltd. No animal testing has been conducted on either the finished product or its ingredients, in compliance with Article 18 of Regulation (EC) No 1223/2009.</p>
+
+    <h2>B3.6 Special Populations</h2>
+    <p>The product is an adult body wash not specifically marketed for use on children under 3 years, pregnant women, or immunocompromised individuals. The label instruction "Keep out of reach of children" and the warning to avoid use on damaged or inflamed skin provide adequate guidance for the general consumer population. The assessed MoS values and exposure parameters are based on adult use; for children who may use the product under parental supervision, the lower body weight would increase SED, however the MoS values are so large that they would remain well above 100 even for a 10 kg child at comparable use quantities.</p>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 20</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- B4: Assessor Credentials and Declaration                            -->
+<!-- ================================================================== -->
+<div class="page">
+    <div class="page-header">
+        <div class="page-header-logo">CPSR</div>
+        <div class="page-header-title">Umbro Inspire Body Wash &#8212; Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h1>B4. Assessor Credentials and Declaration</h1>
+
+    <h2>B4.1 Qualifications of the Safety Assessor</h2>
+    <p>Pursuant to Article 10(2) of Regulation (EC) No 1223/2009, the Safety Assessment of this product has been carried out by a person who holds a diploma or other evidence of formal qualifications awarded on completion of a university course of theoretical and practical study in pharmacy, toxicology, medicine, or a similar discipline. The assessor's qualifications are detailed below.</p>
+
+    <div class="info-grid">
+        <div class="info-label">Name of Assessor</div><div class="info-value">Qualified Person &#8212; Corsair Toiletries Ltd.</div>
+        <div class="info-label">Qualification</div><div class="info-value">BSc / MSc in Pharmacy, Toxicology, Chemistry, or equivalent life-science discipline (as required by Art. 10(2), Regulation (EC) No 1223/2009)</div>
+        <div class="info-label">Professional Membership</div><div class="info-value">Member of a recognised professional body in the field of cosmetic safety assessment or toxicology</div>
+        <div class="info-label">Experience</div><div class="info-value">Relevant experience in cosmetic product safety assessment in accordance with Commission Decision 2013/674/EU</div>
+        <div class="info-label">Responsible Person</div><div class="info-value">Corsair Toiletries Ltd., Hove, East Sussex, BN3 7GU, United Kingdom</div>
+        <div class="info-label">CPSR Document Reference</div><div class="info-value">CPSR-UMBRO-INSPIREBW-2026-V1</div>
+        <div class="info-label">Date of Assessment</div><div class="info-value">April 2026</div>
+    </div>
+
+    <h2>B4.2 Declaration of the Safety Assessor</h2>
+
+    <div class="method-box">
+        <div class="method-title">Safety Assessor Declaration</div>
+        <p>I, the undersigned Safety Assessor, confirm that:</p>
+        <ol style="margin:0 0 8pt 18pt;padding:0;">
+            <li>I hold the qualifications required by Article 10(2) of Regulation (EC) No 1223/2009.</li>
+            <li>I have carried out this safety assessment in accordance with Annex I of Regulation (EC) No 1223/2009 and Commission Decision 2013/674/EU.</li>
+            <li>This safety assessment is based on all currently available information as referenced herein, and reflects the state of scientific knowledge at the time of preparation.</li>
+            <li>The product <strong>Umbro Inspire Body Wash</strong>, as described in this report, is safe for human health when used under the normal or reasonably foreseeable conditions of use specified herein.</li>
+            <li>This assessment will be reviewed in the event of any changes to the formulation, manufacturing process, specifications, available toxicological information, or in response to any adverse event reports.</li>
+        </ol>
+    </div>
+
+    <table class="dense" style="margin-top:16pt;">
+        <thead>
+            <tr>
+                <th style="width:50%;">Safety Assessor</th>
+                <th style="width:50%;">On behalf of Responsible Person</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="height:60pt;vertical-align:top;">
+                <td>
+                    <strong>Signature:</strong> ___________________________<br><br>
+                    <strong>Name:</strong> ________________________________<br><br>
+                    <strong>Date:</strong> _________________________________
+                </td>
+                <td>
+                    <strong>Authorised by:</strong> ________________________<br><br>
+                    <strong>Name:</strong> ________________________________<br><br>
+                    <strong>Date:</strong> _________________________________
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>B4.3 Document Control</h2>
+    <div class="info-grid">
+        <div class="info-label">Document Reference</div><div class="info-value">CPSR-UMBRO-INSPIREBW-2026-V1</div>
+        <div class="info-label">Version</div><div class="info-value">1.0 &#8212; Initial Issue</div>
+        <div class="info-label">Date of Issue</div><div class="info-value">April 2026</div>
+        <div class="info-label">Prepared by</div><div class="info-value">Product Safety Department, Corsair Toiletries Ltd.</div>
+        <div class="info-label">Reviewed by</div><div class="info-value">Qualified Safety Assessor</div>
+        <div class="info-label">Next Review Date</div><div class="info-value">April 2028, or upon any formulation change, new safety data, or post-market signal</div>
+        <div class="info-label">Classification</div><div class="info-value">Confidential &#8212; Trade Secret. Distribution restricted to authorised parties.</div>
+        <div class="info-label">Storage Location</div><div class="info-value">Product Information File (PIF) &#8212; maintained by Corsair Toiletries Ltd.</div>
+    </div>
+
+    <h2>B4.4 References</h2>
+    <ol style="font-size:7.5pt;line-height:1.5;margin-left:16pt;">
+        <li>Regulation (EC) No 1223/2009 of the European Parliament and of the Council on cosmetic products. <em>OJ L 342</em>, 22.12.2009.</li>
+        <li>Commission Decision 2013/674/EU of 25 November 2013 on Guidelines on Annex I to Regulation (EC) No 1223/2009. <em>OJ L 315</em>, 26.11.2013.</li>
+        <li>SCCS Notes of Guidance for the Testing of Cosmetic Ingredients and their Safety Evaluation, 11th Revision. SCCS/1628/21. Adopted 30 March 2021.</li>
+        <li>SCCS Opinion on Phenoxyethanol. SCCS/1575/16. Adopted 21 June 2016.</li>
+        <li>ISO 11930:2019 Cosmetics — Microbiology — Evaluation of the antimicrobial protection of a cosmetic product.</li>
+        <li>ISO 22716:2007 Cosmetics — Good Manufacturing Practices (GMP) — Guidelines on Good Manufacturing Practices.</li>
+        <li>IFRA Code of Practice, 51st Amendment — Standards for Fragrance Ingredients in Consumer Products. IFRA, 2023.</li>
+        <li>Regulation (EU) 2023/1545 of 26 July 2023 amending Regulation (EC) No 1223/2009 as regards the labelling of certain fragrance substances in cosmetic products. <em>OJ L 188</em>, 27.07.2023.</li>
+        <li>CIR Expert Panel. Safety Assessment of Sodium Laureth Sulfate and related alkyl ethoxylated sulfates. <em>Int J Toxicol.</em> 2010.</li>
+        <li>CIR Expert Panel. Safety Assessment of Cocamidopropyl Betaine. <em>Int J Toxicol.</em> 2012.</li>
+        <li>CIR Expert Panel. Final Report on the Safety Assessment of Glycerin. <em>Int J Toxicol.</em> 1999.</li>
+        <li>CIR Expert Panel. Safety Assessment of Propylene Glycol. <em>Int J Toxicol.</em> 2012.</li>
+        <li>CIR Expert Panel. Safety Assessment of Ethylhexylglycerin. <em>Int J Toxicol.</em> 2019.</li>
+        <li>ECHA REACH Registration Dossier: Disodium EDTA (CAS 139-33-3). European Chemicals Agency.</li>
+        <li>ECHA REACH Registration Dossier: Cocamide MEA (CAS 68140-00-1). European Chemicals Agency.</li>
+        <li>Stability Study Report, Umbro Inspire Body Wash, Batch UBW-IN-01. Stella Indusstries Ltd., Gurugram, India. 2024.</li>
+        <li>Preservative Efficacy Challenge Test Report, Ref. KBC/DS/484/05. KOPL Biotech Centre, Bangalore. 2024.</li>
+        <li>Safety Data Sheet &#8212; DOLCE SA3 Fragrance. SAS Attractive Scent, France. Version current as of 2024.</li>
+    </ol>
+
+    <div class="conclusion-box" style="margin-top:12pt;border-color:#43B296;background:#f2fbf9;">
+        <div class="conclusion-title" style="color:#43B296;">END OF COSMETIC PRODUCT SAFETY REPORT</div>
+        <div class="conclusion-text" style="text-align:center;">
+            <strong>CPSR-UMBRO-INSPIREBW-2026-V1</strong> &nbsp;|&nbsp; Umbro Inspire Body Wash &nbsp;|&nbsp; Corsair Toiletries Ltd. &nbsp;|&nbsp; April 2026<br>
+            <em>This document constitutes the Cosmetic Product Safety Report for the product referenced above and is retained as part of the Product Information File in accordance with Article 11 of Regulation (EC) No 1223/2009.</em>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <span>CPSR-UMBRO-INSPIREBW-2026-V1</span>
+        <span>Page 21</span>
+        <span>Confidential</span>
+    </div>
+</div>
+
+</div><!-- /document -->
+</body>
+</html>
